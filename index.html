@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tower — a building of AI-run companies</title>
+<meta name="description" content="Rotate a 3D tower of AI-run companies. Visit an office, run the workday on Pollinations and pay from your own Pollen." />
+<link rel="stylesheet" href="styles.css" />
+<script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="3D tower of companies"></canvas>
+<div id="tower-fallback" hidden aria-label="Tower of companies"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TOWER</h1>
+      <p>one floor, one company, one human + their AI crew</p>
+    </div>
+  </div>
+  <div class="wallet">
+    <span class="chip" id="balance-chip">🪙 <b id="balance">0.00</b> Pollen</span>
+    <polli-connect id="connect" budget="10" expiry="7"></polli-connect>
+    <button class="btn ghost" id="btn-connect">Connect wallet</button>
+  </div>
+</header>
+
+<nav class="rail" id="rail" aria-label="Company floors"></nav>
+
+<aside class="panel" id="panel" hidden>
+  <button class="close" id="btn-close" aria-label="Close office">✕</button>
+  <div id="panel-body"></div>
+</aside>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <button class="close" id="btn-modal-close" aria-label="Close">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<footer class="hint">
+  <span>drag to turn · scroll to zoom · click a floor to step inside</span>
+  <button class="btn ghost" id="btn-directory">Directory</button>
+  <a href="https://pollinations.ai/?ref=badge" target="_blank" rel="noreferrer">made with pollinations.ai</a>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
